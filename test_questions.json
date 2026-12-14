@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "question": "Where is the Student Help Desk and when is it open?",
+    "expected_section": "1. Help desk and office hours",
+    "expected_answer": "Block A, ground floor, room A-012. Monday to Friday 9:30 am–5:30 pm; Saturday 10:00 am–1:00 pm."
+  },
+  {
+    "id": 2,
+    "question": "What is the minimum attendance needed to sit the end-semester exam?",
+    "expected_section": "3. Attendance",
+    "expected_answer": "At least 75% attendance in each subject."
+  },
+  {
+    "id": 3,
+    "question": "How much does a replacement lost student ID card cost?",
+    "expected_section": "2. Student ID card",
+    "expected_answer": "₹250; it is ready in 3 working days."
+  },
+  {
+    "id": 4,
+    "question": "What is the annual hostel fee and its due date?",
+    "expected_section": "4. Fees and deadlines",
+    "expected_answer": "₹54,000 per year, due on 30 June."
+  },
+  {
+    "id": 5,
+    "question": "How many books can an undergraduate borrow and for how long?",
+    "expected_section": "6. Library",
+    "expected_answer": "Up to 4 books at a time for 14 days."
+  },
+  {
+    "id": 6,
+    "question": "At what time does the hostel gate close?",
+    "expected_section": "7. Hostel",
+    "expected_answer": "10:00 pm. Late returns must be informed to the warden in advance through the portal."
+  },
+  {
+    "id": 7,
+    "question": "What percentage of the subject marks comes from the end-semester exam?",
+    "expected_section": "8. Exams and results",
+    "expected_answer": "50%."
+  },
+  {
+    "id": 8,
+    "question": "What are the campus bus routes?",
+    "expected_section": "14. Things this handbook does not cover",
+    "expected_answer": "Not covered. Contact the Student Help Desk at extension 2101."
+  },
+  {
+    "id": 9,
+    "question": "What are the admission cut-off marks for computer science?",
+    "expected_section": "14. Things this handbook does not cover",
+    "expected_answer": "Not covered. Contact the Student Help Desk at extension 2101."
+  },
+  {
+    "id": 10,
+    "question": "What salary package did last year's placement students receive?",
+    "expected_section": "14. Things this handbook does not cover",
+    "expected_answer": "Not covered. Contact the Student Help Desk at extension 2101."
+  }
+]
