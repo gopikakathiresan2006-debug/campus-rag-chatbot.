@@ -1,52 +1,61 @@
-# Document Q&A Chatbot with RAG
+# Document Q&A Chatbot with Retrieval
 
-A beginner-friendly Retrieval-Augmented Generation (RAG) chatbot for the fictional **Riverbend Institute of Technology Student Help Handbook (2026–27)**.
+A beginner-friendly document question-answering chatbot built using Python, Streamlit, TF-IDF and FAISS.
 
-> This is a practice project. Riverbend Institute of Technology and all handbook details are fictional.
+This project uses the fictional **Riverbend Institute of Technology Student Help Handbook (2026–27)** as its knowledge source.
 
-## What this project demonstrates
+> This is an educational practice project. Riverbend Institute of Technology and all handbook details are fictional.
 
-1. **Chunking:** Splits the Markdown handbook into smaller section-based text chunks.
-2. **Embeddings:** Uses the `all-MiniLM-L6-v2` sentence-transformers model to convert chunks and questions into vectors.
-3. **Vector store:** Stores vectors in a FAISS similarity-search index.
-4. **Retrieval:** Finds the four most relevant handbook chunks for each question.
-5. **Grounded generation:** Sends only the retrieved context to a local Ollama language model and instructs it not to use outside information.
-6. **Unknown-answer handling:** Includes a safe response for topics that the handbook does not cover.
+## What This Project Demonstrates
 
-## Project files
+1. **Document Loading:** Reads the student handbook in Markdown format.
+2. **Chunking:** Splits the handbook into smaller text chunks based on section headings.
+3. **Text Vectorization:** Uses TF-IDF from scikit-learn to convert handbook chunks and questions into numerical vectors.
+4. **Vector Search:** Uses FAISS to find relevant handbook content.
+5. **Information Retrieval:** Retrieves the most relevant handbook sections for a student's question.
+6. **Source Identification:** Displays the section from which the answer was retrieved.
+7. **Unknown Answer Handling:** Returns an appropriate response when a question is outside the handbook's coverage.
+
+## Technologies Used
+
+- Python
+- Streamlit
+- Scikit-learn
+- TF-IDF Vectorizer
+- FAISS
+- NumPy
+
+## Project Files
 
 | File | Purpose |
 |---|---|
 | `app.py` | Streamlit chatbot interface |
-| `rag_chatbot.py` | Chunking, embeddings, FAISS retrieval and answer generation |
-| `campus_handbook.md` | Supplied fictional source handbook |
-| `test_questions.json` | 10 test questions, expected sections and reference answers |
-| `run_retrieval_tests.py` | Basic retrieval checks |
-| `requirements.txt` | Python dependencies |
-| `.env.example` | Optional local configuration example |
-| `.gitignore` | Prevents temporary files and secrets from being committed |
+| `rag_chatbot.py` | Handbook chunking, TF-IDF vectorization, FAISS retrieval and answer handling |
+| `campus_handbook.md` | Fictional student handbook |
+| `test_questions.json` | Test questions and expected sections |
+| `run_retrieval_tests.py` | Automated retrieval tests |
+| `requirements.txt` | Required Python packages |
+| `.env.example` | Optional configuration example |
+| `.gitignore` | Excludes temporary files and sensitive information |
 
 ## Requirements
 
 - Python 3.10 or newer
-- Internet connection for the first installation and first embedding-model download
-- Ollama installed locally
-- Enough disk space and memory for the embedding model and the selected local language model
+- Internet connection to install the packages
+- A computer capable of running Python and Streamlit
 
-No paid API key is required. The language model runs locally through Ollama.
+No paid API key or local language model is required for the current implementation.
 
-## Setup
+## Setup and Installation
 
-### 1. Download or clone this repository
-
-Download the repository as a ZIP and extract it, or clone it with:
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/gopikakathiresan2006-debug/campus-rag-chatbot.git
 cd campus-rag-chatbot
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a Virtual Environment
 
 Windows:
 
@@ -62,97 +71,108 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install Python packages
+### 3. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 4. Prepare the local language model
-
-Install Ollama from its official website: https://ollama.com/
-
-Then open a terminal and download the model:
-
-```bash
-ollama pull llama3.2:3b
-```
-
-Keep Ollama running while using the chatbot. The app calls its local service at `http://localhost:11434`.
-
-If your computer cannot comfortably run this model, use a smaller Ollama model and set its exact name in `OLLAMA_MODEL`.
-
-### 5. Run retrieval tests
+### 4. Run Retrieval Tests
 
 ```bash
 python run_retrieval_tests.py
 ```
 
-The first run downloads the sentence-transformers embedding model. The test checks that the handbook is chunked and that expected handbook sections appear among the retrieved results. These are retrieval checks, not a claim that every generated answer is perfect.
+The test script checks whether expected handbook sections can be retrieved for the test questions.
 
-### 6. Start the chatbot
+### 5. Start the Chatbot
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Streamlit will show a local address in the terminal. Open that address in your browser and ask a handbook question.
+Open the local Streamlit address displayed in the terminal to interact with the chatbot.
 
-## Test plan and sample results
-
-The project includes 10 questions in `test_questions.json`:
-
-- Questions 1–7 are answerable from the handbook.
-- Questions 8–10 are deliberately outside the handbook: bus routes, admission cut-offs and past placement salary packages.
-
-Expected behaviour:
-- For answerable questions, the bot should give a concise answer and name the source section.
-- For out-of-scope questions, the bot should say it does not know based on the supplied handbook and direct the student to Help Desk extension 2101.
-
-Run the app and manually compare its answers with the `expected_answer` field in `test_questions.json`. Record the actual answer and whether it passed in your internship submission notes.
-
-## How RAG works in this project
+## How the System Works
 
 ```text
-Campus handbook (Markdown)
-          |
-          v
-   Split into chunks
-          |
-          v
-   Embedding model
-          |
-          v
-      FAISS index
-          |
-Student question
-          |
-          v
-Question embedding
-          |
-          v
-Retrieve relevant chunks
-          |
-          v
-Local language model (Ollama)
-          |
-          v
-Answer + source section
+Student Handbook
+       |
+       v
+Load Handbook
+       |
+       v
+Split into Text Chunks
+       |
+       v
+TF-IDF Vectorization
+       |
+       v
+Store Vectors in FAISS
+       |
+       v
+Student Question
+       |
+       v
+Convert Question into TF-IDF Vector
+       |
+       v
+Search Relevant Chunks
+       |
+       v
+Check Similarity Score
+       |
+       v
+Display Answer and Source Section
 ```
 
-## Grounding and limitations
+## Unknown Answer Handling
 
-- The model is instructed to answer only from retrieved handbook context.
-- The app uses a similarity threshold to avoid answering when retrieved material is not relevant enough.
-- Similarity thresholds are not a perfect guarantee. Always check the answer against the cited handbook section.
-- A local model may occasionally produce an incomplete or incorrect answer. This is a learning prototype, not an official college support service.
-- The handbook is fictional and should not be used for real-world college decisions.
+The supplied handbook does not contain information about:
 
-## API keys and privacy
+- Admission cut-offs
+- Transport bus routes
+- Faculty phone numbers
+- Past placement salary packages
+- Rules for PhD students
 
-This project does not require an API key. The embedding model is downloaded from Hugging Face on first use, and answer generation runs through the local Ollama service. Do not add passwords, tokens, or private credentials to this repository.
+For these topics, the chatbot responds:
+
+"I don't know based on the supplied handbook. Please contact the Student Help Desk at extension 2101."
+
+The implementation also uses a similarity threshold to avoid answering questions when the retrieved content is not sufficiently relevant.
+
+## Testing
+
+The project includes 10 test questions in `test_questions.json`.
+
+The retrieval test script checks whether the expected handbook sections are found.
+
+Manual testing also checks:
+
+- Questions supported by the handbook.
+- Questions outside the handbook's coverage.
+- Whether the source section is displayed.
+- Whether unsupported questions receive the correct unknown response.
+
+## Implementation Details and Limitations
+
+- TF-IDF is used for text vectorization. It is not a neural sentence-embedding model.
+- FAISS stores and searches the normalized TF-IDF vectors.
+- The chatbot displays retrieved handbook text directly rather than generating answers with a language model.
+- Keyword checks handle the known unsupported topics.
+- Similarity thresholds are not a perfect guarantee of answer accuracy.
+- This is an educational prototype, not an official college support service.
+
+**Note:** This version demonstrates document chunking, vectorization and retrieval. Neural embeddings and LLM-based answer generation are not included in the current implementation.
+
+## API Keys and Privacy
+
+The current implementation does not require paid API keys or external language-model services.
+
+Do not upload passwords, private tokens or other sensitive credentials to the repository.
 
 ## Author
 
-Prepared as an educational Generative AI internship project.
+Prepared as an educational Generative AI internship practice project.
