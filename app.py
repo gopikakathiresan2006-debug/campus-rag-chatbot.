@@ -1,7 +1,7 @@
 import streamlit as st
 from rag_chatbot import CampusRAG
 
-st.set_page_config(page_title="Riverbend Campus Help Bot", page_icon="🎓")
+st.caption("A document question-answering demo using the fictional 2026–27 student handbook.")
 st.title("🎓 Riverbend Campus Help Bot")
 st.caption("A Retrieval-Augmented Generation (RAG) demo using the fictional 2026–27 student handbook.")
 
@@ -12,7 +12,7 @@ def load_bot():
 try:
     bot = load_bot()
 except Exception as exc:
-    st.error("The chatbot could not load its handbook or embedding model.")
+   st.error("The chatbot could not load its handbook or text retrieval system.")
     st.code(str(exc))
     st.info("Check the setup steps in README.md, then restart the app.")
     st.stop()
